@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.png
+*.jpg
+*.mov
+*.mp4
+*.app/
+runs/
+report.md
+trace.json
+.env*

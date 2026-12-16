@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 340" role="img" aria-labelledby="label desc">
+  <title id="label">Skydiver · Undo looked right. The next edit caught the bug.</title>
+  <desc id="desc">Sort, undo, edit. The total should change from 200 to 225 but stays at 200 in this seeded demo.</desc>
+  <rect width="1080" height="340" rx="22" fill="#0a192c"/>
+  <g font-family="system-ui, sans-serif">
+    <g transform="translate(46 33)" stroke="#60efd5" stroke-width="3.5" fill="none" stroke-linejoin="round">
+      <path d="M0 21A22 21 0 0 1 44 21Q33 15 22 21Q11 15 0 21L22 42L44 21M22 21V42"/>
+    </g>
+    <text x="109" y="66" fill="#ffffff" font-size="33" font-weight="700">Skydiver</text>
+    <text x="1032" y="60" text-anchor="end" fill="#8edacc" font-size="15" letter-spacing="3">MAC QA  /  SEEDED DEMO</text>
+    <text x="46" y="133" fill="#f5faff" font-size="41" font-weight="700">Undo looked right. The next edit caught the bug.</text>
+    <path d="M50 181H1030" stroke="#2e4864" stroke-width="2"/>
+    <g fill="#60efd5"><circle cx="54" cy="181" r="7"/><circle cx="293" cy="181" r="7"/><circle cx="532" cy="181" r="7"/></g>
+    <circle cx="787" cy="181" r="7" fill="#ff907b"/>
+    <g fill="#afc6d9" font-size="16" font-weight="600" letter-spacing="2">
+      <text x="47" y="220">01   SORT</text><text x="286" y="220">02   UNDO</text>
+      <text x="525" y="220">03   EDIT</text><text x="780" y="220" fill="#ffa48e">FAIL  /  TOTAL</text>
+    </g>
+    <g fill="#ffffff" font-size="25" font-family="ui-monospace,Menlo,monospace">
+      <text x="47" y="263">120, 50, 30</text><text x="286" y="263">50, 120, 30</text>
+      <text x="525" y="263"><tspan fill="#60efd5">75</tspan>, 120, 30</text><text x="780" y="263" fill="#ffa48e">200</text>
+    </g>
+    <g fill="#afc6d9" font-size="18">
+      <text x="47" y="300">Total 200</text><text x="286" y="300">Total 200</text>
+      <text x="525" y="300">50 → 75</text><text x="780" y="300">Expected 225</text>
+    </g>
+  </g>
+</svg>

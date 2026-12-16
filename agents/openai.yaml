@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skydiver 走查"
+  short_description: "Run a Mac QA walkthrough and verify the result"
+  default_prompt: "Use $skydiver to check this workflow and report the expected and observed result."
