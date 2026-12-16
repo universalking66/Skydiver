@@ -1,14 +1,22 @@
-# Skydiver 走查
+# 🪂 Skydiver
 
-**Fast desktop QA with Skydive. Verify the result after the click.**
+**让 AI 帮你走查产品，又快又准。**
+
+Fast AI-powered product walkthroughs with Skydive.
 
 [简体中文](README.zh-CN.md) · [Agent skill](SKILL.md) · [Try it offline](#try-it-offline)
 
+> 一句话发起 Mac 产品走查。Skydive 操作界面，Skydiver 截图取证、核对结果，生成可复现的 Bug 报告。
+
+**一次指令，三次点击，21 秒发现一个隐藏 Bug。** 这是一次预埋故障演示的实测结果。
+
 ![Undo appears to work. A new edit leaves the total at 200 instead of 225.](docs/walkthrough.svg)
 
-**One command. Three clicks. Four observations.** In one Mac run, Skydiver caught a seeded bug in **21.04 seconds**, including building the test window, running Skydive and preparing the verdict. This is a single demo run. Timing varies and incomplete runs are reported as `BLOCKED`.
+**One command. Three clicks. A hidden bug in 21 seconds.** Skydiver pairs desktop UI testing on macOS with screenshots, independent outcome checks and Markdown bug reports.
 
-The rows look perfect after Undo. So does the total. Skydiver changes one input and recomputes the expected total independently. The test window still shows **200** when it should show **225**. [See the four observations](examples/stale.json).
+After Undo, the rows are back in order and the total still reads **200**. Change **50** to **75** and the total should rise to **225**. It stays at **200**. [See the four observations](examples/stale.json).
+
+One seeded demo run took **21.04 seconds** from building the test window to the verdict. Timing varies. Missing evidence returns `BLOCKED`.
 
 ## Try it offline
 
