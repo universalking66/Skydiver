@@ -8,7 +8,24 @@
     </g>
     <text x="109" y="66" fill="#ffffff" font-size="33" font-weight="700">Skydiver</text>
     <text x="1032" y="60" text-anchor="end" fill="#8edacc" font-size="15" letter-spacing="3">MAC QA  /  SEEDED DEMO</text>
-    <text x="46" y="133" fill="#f5faff" font-size="41" font-weight="700">Undo looked right. The next edit caught the bug.</text>
+    <text x="46" y="133" fill="#f5faff" font-size="38" font-weight="700">Undo looked right. The next edit caught the bug.</text>
+    <style>
+      .step, .failure { opacity: 0; }
+      @media (prefers-reduced-motion: no-preference) {
+        .step { animation: step 8s infinite; }
+        .undo { animation-delay: 1.6s; }
+        .edit { animation-delay: 3.2s; }
+        .failure { animation: flag 8s infinite; }
+        @keyframes step { 0%,20% { opacity: 0; } 3%,18% { opacity: 1; } 100% { opacity: 0; } }
+        @keyframes flag { 0%,59%,100% { opacity: 0; } 63%,95% { opacity: 1; } }
+      }
+    </style>
+    <g fill="#123a49" stroke="#60efd5">
+      <rect class="step" x="29" y="160" width="211" height="162" rx="14"/>
+      <rect class="step undo" x="268" y="160" width="211" height="162" rx="14"/>
+      <rect class="step edit" x="507" y="160" width="211" height="162" rx="14"/>
+      <rect class="failure" x="762" y="160" width="275" height="162" rx="14" fill="#402735" stroke="#ff907b"/>
+    </g>
     <path d="M50 181H1030" stroke="#2e4864" stroke-width="2"/>
     <g fill="#60efd5"><circle cx="54" cy="181" r="7"/><circle cx="293" cy="181" r="7"/><circle cx="532" cy="181" r="7"/></g>
     <circle cx="787" cy="181" r="7" fill="#ff907b"/>
