@@ -1,26 +1,26 @@
 # 🪂 Skydiver
 
-**让 AI 帮你走查产品，又快又准。**
+**用 [OpenAI Skydive](https://openai.com/index/meet-skydive/) 做 Mac 产品走查，又快又准。**
 
-Fast AI-powered product walkthroughs with Skydive.
+[English](README.md) · [先试离线版](#先试离线版) · [在 Mac 上实测](#在-mac-上实际走查) · [用作 Codex Skill](#当作-skill-使用)
 
-[English](README.md) · [走查 Skill](SKILL.md) · [先试离线版](#先试离线版)
+Skydive 操作界面，Skydiver 独立核对结果，把复现步骤、预期值、实际值和截图整理成 Markdown 报告。你可以用命令行运行，也可以让 Codex 读取[走查 Skill](SKILL.md)。
 
-> 一句话发起 Mac 产品走查。Skydive 操作界面，Skydiver 截图取证、核对结果，生成可复现的 Bug 报告。
+## 排序后点撤销，合计还能跟着变吗？
 
-**一次指令，三次点击，21 秒发现一个隐藏 Bug。** 这是一次预埋故障演示的实测结果。
+**一次指令，三次点击，21 秒发现一个隐藏 Bug。** 在这次预埋故障的 Mac 实测里，Skydive 依次点击「排序」「撤销」「改数」。撤销后，行序和合计都对。把第一行的 `50` 改成 `75`，合计应该变成 **225**，窗口却仍显示 **200**。
 
-![排序、撤销后合计都是 200，再改一个数，预期 225，实际仍是 200。](docs/walkthrough.svg)
+![排序、撤销、改数。最后一步合计应为 225，实际仍是 200。](docs/walkthrough.svg)
 
-**撤销后，合计还能跟着变吗？**
+[查看故障记录](examples/stale.json) · [对比修复记录](examples/healthy.json) · [查看校验代码](scripts/skydiver.py)
 
-排序后点撤销，行序恢复了，合计仍是 **200**。再把 **50** 改成 **75**，合计应该变成 **225**，窗口却仍显示 **200**。Skydiver 独立计算预期值，发现了这处偏差。[查看四次记录](examples/stale.json)。
+两份记录直到最后一步才出现差异。Skydiver 会用记录里的数值重新求和，再和窗口显示的合计比较。只有截图、缺少独立证据时，结果会标为 `BLOCKED`。
 
-这次 Mac 自动化测试从编译临时窗口到得出结果共用 **21.04 秒**。实际耗时随任务而变。缺少操作记录时，程序会标为 `BLOCKED`。
+这次实测从编译临时窗口到得出结果共用 **21.04 秒**，其他任务的耗时会有差异。
 
 ## 先试离线版
 
-只需 Python 3.9 或更高版本，不用登录，不占鼠标和键盘。
+用 Python 3.9 或更高版本回放样例，不用登录或安装 Skydive，不占鼠标和键盘。
 
 ```sh
 git clone https://github.com/universalking66/Skydiver.git skydiver
@@ -28,7 +28,7 @@ cd skydiver
 python3 scripts/skydiver.py demo
 ```
 
-第一次输出 `FAIL`，说明程序发现了预埋故障。再跑修复版，结果应为 `PASS`。
+第一次输出 `FAIL`（退出码 1），报告会指出改数后合计应为 225，实际为 200。再跑修复版，结果应为 `PASS`（退出码 0）。
 
 ```sh
 python3 scripts/skydiver.py demo --fixed
@@ -57,7 +57,7 @@ Skydive 在独立测试窗口里依次点击排序、撤销、改数。窗口记
 - **FAIL（1）**　实际数据和预期不符。
 - **BLOCKED（2）**　操作或证据不完整。先查看现场，再决定是否重试。
 
-实测报告保存在 `~/.skydiver/runs/`，包含 Markdown 和已取得的截图、实验数据。CLI 另有截图缓存。Skydive 会处理操作指令和屏幕内容，Skydiver 不会自动上传报告或提交 Issue。分享前请检查指令、截图和路径。
+每次实测都会在 `~/.skydiver/runs/` 下新建目录，保存报告 `report.md` 和取得的最终截图 `frame.png`。内置实验还会记录各步数值 `trace.json`。CLI 另有截图缓存。Skydive 会处理操作指令和屏幕内容，Skydiver 不会自动上传报告或提交 Issue。分享前请检查指令、截图和路径。
 
 ## 当作 Skill 使用
 
