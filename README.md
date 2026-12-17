@@ -1,26 +1,26 @@
 # 🪂 Skydiver
 
-**让 AI 帮你走查产品，又快又准。**
+**Fast macOS UI testing with [OpenAI Skydive](https://openai.com/index/meet-skydive/).**
 
-Fast AI-powered product walkthroughs with Skydive.
+**让 AI 帮你走查产品，又快又准。** 排序后撤销，行序恢复了。再改一个数字，合计还会跟着变吗？
 
-[简体中文](README.zh-CN.md) · [Agent skill](SKILL.md) · [Try it offline](#try-it-offline)
+[简体中文](README.zh-CN.md) · [Try it offline](#try-it-offline) · [Run on macOS](#watch-skydive-drive-a-mac) · [Codex skill](#use-as-an-agent-skill)
 
-> 一句话发起 Mac 产品走查。Skydive 操作界面，Skydiver 截图取证、核对结果，生成可复现的 Bug 报告。
+Skydiver is a desktop QA tool and [agent skill](SKILL.md). Skydive operates the app. Skydiver checks what changed and writes a Markdown bug report with the steps, expected result and evidence.
 
-**一次指令，三次点击，21 秒发现一个隐藏 Bug。** 这是一次预埋故障演示的实测结果。
+**One command. Three clicks. A hidden bug in 21 seconds.** In a Mac test window, Skydive clicked **Sort → Undo → Edit**. Undo restored the rows. Then `50` became `75` and the total froze at **200**. It should have been **225**.
 
-![Undo appears to work. A new edit leaves the total at 200 instead of 225.](docs/walkthrough.svg)
+![Sort, Undo and Edit in the macOS lab. The final total is 200 instead of 225.](docs/walkthrough.svg)
 
-**One command. Three clicks. A hidden bug in 21 seconds.** Skydiver pairs desktop UI testing on macOS with screenshots, independent outcome checks and Markdown bug reports.
+[Failing trace](examples/stale.json) · [Fixed trace](examples/healthy.json) · [How the check works](scripts/skydiver.py)
 
-After Undo, the rows are back in order and the total still reads **200**. Change **50** to **75** and the total should rise to **225**. It stays at **200**. [See the four observations](examples/stale.json).
+The two traces agree until the last edit. Skydiver recalculates the total from the recorded amounts. A screenshot alone leaves the verdict `BLOCKED`.
 
-One seeded demo run took **21.04 seconds** from building the test window to the verdict. Timing varies. Missing evidence returns `BLOCKED`.
+The **21.04 s** measurement covers one seeded run, from building the test window to the verdict. Timing varies.
 
 ## Try it offline
 
-Python 3.9+ and the standard library. No setup, account or desktop control.
+Replay the sample data with Python 3.9+ and its standard library. No Skydive account or desktop access required.
 
 ```sh
 git clone https://github.com/universalking66/Skydiver.git skydiver
@@ -28,7 +28,11 @@ cd skydiver
 python3 scripts/skydiver.py demo
 ```
 
-The first run intentionally returns `FAIL` (exit 1). Try the corrected fixture next.
+The seeded bug produces `FAIL` (exit 1). The report shows the exact mismatch.
+
+> **Change the first amount from 50 to 75**. Expected a total of **225**, observed **200**.
+
+Replay the corrected fixture for `PASS` (exit 0).
 
 ```sh
 python3 scripts/skydiver.py demo --fixed
@@ -65,7 +69,7 @@ The comparison reads UTF-8 and normalizes line endings. An existing destination 
 - **FAIL · 1**  an observed value differed.
 - **BLOCKED · 2**  evidence or setup was incomplete. Check state before repeating an action.
 
-Live reports land under `~/.skydiver/runs/`. Each run stores Markdown plus the available window frame and lab trace. The CLI also keeps its own capture cache. Prompts, paths and images can contain sensitive information. Review them locally before sharing. Skydiver does not file issues or upload reports. Live instructions and screen content are handled by Skydive.
+Each live run creates a folder under `~/.skydiver/runs/` with `report.md`, the final screenshot (`frame.png`) when available and the lab observations (`trace.json`) for the built-in exercise. The CLI also keeps its own capture cache. Prompts, paths and images can contain sensitive information. Review them locally before sharing. Skydiver does not file issues or upload reports. Live instructions and screen content are handled by Skydive.
 
 ## Use as an agent skill
 
